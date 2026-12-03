@@ -97,7 +97,7 @@ description: 수업용 인터랙티브 HTML 자료(지구과학 World, 통합과
   - `requestAnimationFrame`을 쓰고, 프레임 수가 아니라 **지난 시간(ms)**으로 진행한다(빠른 화면·느린 컴퓨터에서 같은 빠르기).
   - 한 번에 고르는 간격은 최대값을 둔다(예: `Math.min(0.05, dt)`). 탭이 숨었다 돌아올 때 그림이 건너뛰지 않게.
   - 탭·작은 메뉴를 바꾸면 돌던 애니메이션을 `cancelAnimationFrame`으로 반드시 멈춘다.
-  - 반짝임처럼 되풀이되는 효과는 `setInterval`보다 CSS 애니메이션으로 만든다.
+  - 반짝임처럼 되풀이되는 효과는 `setInterval`보다 CSS 애니메이션으로 만든다. 다만 **다음에 누를 단추를 알려 주는 반짝임**처럼 동작 줄이기 설정을 켠 기기에서도 반드시 보여야 하는 신호는, 지구과학 World `Expansion/expansion.html`처럼 스크립트로 꼬리표(`.fl`)를 붙였다 떼는 방식을 그대로 쓴다.
 - **끌기·누르기:** Pointer Events(`pointerdown`·`pointermove`·`pointerup` + `setPointerCapture`)로 마우스·손가락·펜을 한꺼번에 처리하고, 끄는 영역에 `touch-action: none`을 준다. 키보드로도 같은 조작이 되게 ←/→ 키를 함께 단다.
 - **canvas:** `devicePixelRatio`만큼 키워 그려 선명하게 하고, 크기가 바뀌는 것은 `ResizeObserver`로 감지한다 화면 밖 그림판을 쓸 때는 9번(iPad 점검)을 지킨다.
 - **움직임 줄이기 설정 읽기:** `matchMedia('(prefers-reduced-motion: reduce)').matches`.
